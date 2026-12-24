@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2563eb">
+<title>Lista Borsa e Zaino</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">🎒</span>
+    <h1>Lista Borsa e Zaino</h1>
+  </div>
+  <div class="account-area" id="accountArea"></div>
+</header>
+
+<main class="container">
+  <section id="viewHome" class="view">
+    <p class="intro">Scegli la giornata o il viaggio: ti preparo la lista delle cose da mettere in borsa o zaino. Spunta ciò che hai già messo e vedrai cosa manca.</p>
+    <div class="cards" id="scenarioCards"></div>
+  </section>
+
+  <section id="viewList" class="view hidden">
+    <button class="btn-back" id="btnBack">← Torna alle liste</button>
+    <div class="list-header">
+      <h2 id="listTitle"></h2>
+      <div class="progress-wrap">
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        <span class="progress-text" id="progressText"></span>
+      </div>
+    </div>
+
+    <div class="missing-box" id="missingBox"></div>
+
+    <div class="toolbar">
+      <input type="text" id="newItemInput" placeholder="Aggiungi un oggetto..." aria-label="Nuovo oggetto">
+      <button class="btn" id="btnAddItem">Aggiungi</button>
+      <button class="btn btn-secondary" id="btnReset">Azzera</button>
+    </div>
+
+    <ul class="item-list" id="itemList"></ul>
+  </section>
+
+  <section id="viewAccount" class="view hidden">
+    <button class="btn-back" id="btnBackAccount">← Indietro</button>
+    <div id="accountContent"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>Per Matthias Dantone · Istituto Tecnico Buonarroti di Trento</p>
+</footer>
+
+<!-- modals -->
+<div class="modal hidden" id="modalAuth">
+  <div class="modal-card">
+    <h3 id="modalTitle">Accedi</h3>
+    <form id="authForm">
+      <label>Nome utente <input type="text" id="authUser" required autocomplete="username"></label>
+      <label>Password <input type="password" id="authPass" required autocomplete="current-password"></label>
+      <div class="modal-actions">
+        <button type="submit" class="btn" id="authSubmit">Accedi</button>
+        <button type="button" class="btn btn-secondary" id="authToggle">Non hai un account? Registrati</button>
+        <button type="button" class="btn btn-ghost" id="authClose">Chiudi</button>
+      </div>
+      <p class="form-msg" id="authMsg"></p>
+    </form>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bcryptjs@2.4.3/dist/bcrypt.min.js"></script>
+<script src="js/lists.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
